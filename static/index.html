@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Swarm Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-title">Agent Swarm Dashboard</span>
+  </div>
+  <div class="topbar-right">
+    <div class="layout-toggle">
+      <button class="layout-btn active" data-layout="graph" title="Graph-Fokus">◉</button>
+      <button class="layout-btn" data-layout="task" title="Task-Fokus">☰</button>
+      <button class="layout-btn" data-layout="feed" title="Feed-Fokus">▤</button>
+    </div>
+    <button class="all-teams-btn" id="all-teams-btn" title="Alle Teams anzeigen">Alle</button>
+    <select id="team-select" class="team-select">
+      <option value="">-- Team waehlen --</option>
+    </select>
+    <div class="status-indicator">
+      <span class="status-dot" id="status-dot"></span>
+      <span class="status-label" id="status-label">Verbinde...</span>
+    </div>
+  </div>
+</div>
+
+<!-- TEAM OVERVIEW BAR -->
+<div class="team-overview" id="team-overview">
+  <div class="overview-scroll" id="overview-scroll">
+    <!-- Team cards rendered by JS -->
+  </div>
+</div>
+
+<!-- MAIN GRID -->
+<div class="dashboard layout-graph">
+
+  <!-- LEFT: Agent Graph -->
+  <div class="panel" id="graph-panel">
+    <div class="panel-header">
+      <span class="panel-title">Agent Network</span>
+      <span class="badge" id="agent-count">0</span>
+    </div>
+    <div id="graph-container">
+      <svg id="agent-graph"></svg>
+    </div>
+    <div class="graph-legend">
+      <div class="legend-item">
+        <svg width="16" height="16"><circle cx="8" cy="8" r="7" fill="#89b4fa" class="legend-pulse"/></svg>
+        <span>Working</span>
+      </div>
+      <div class="legend-item">
+        <svg width="16" height="16"><circle cx="8" cy="8" r="7" fill="#45475a"/></svg>
+        <span>Idle</span>
+      </div>
+      <div class="legend-item">
+        <svg width="16" height="16"><circle cx="8" cy="8" r="7" fill="#a6e3a1"/></svg>
+        <span>Done</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT COLUMN -->
+  <div class="right-column">
+
+    <!-- TOP-RIGHT: Kanban Board -->
+    <div class="panel" id="kanban-panel">
+      <div class="panel-header">
+        <span class="panel-title">Task Board</span>
+        <span class="badge" id="task-count">0</span>
+      </div>
+      <div class="kanban-columns" id="kanban-container">
+        <div class="kanban-column" id="col-pending">
+          <div class="column-header">
+            <span>Pending</span>
+            <span class="badge" id="badge-pending">0</span>
+          </div>
+          <div class="column-cards" id="cards-pending"></div>
+        </div>
+        <div class="kanban-column" id="col-inprogress">
+          <div class="column-header">
+            <span>In Progress</span>
+            <span class="badge badge-blue" id="badge-inprogress">0</span>
+          </div>
+          <div class="column-cards" id="cards-inprogress"></div>
+        </div>
+        <div class="kanban-column" id="col-completed">
+          <div class="column-header">
+            <span>Completed</span>
+            <span class="badge badge-green" id="badge-completed">0</span>
+          </div>
+          <div class="column-cards" id="cards-completed"></div>
+        </div>
+      </div>
+      <div class="empty-state" id="kanban-empty" style="display:none">
+        Keine Tasks — warte auf Agenten-Aktivitaet.
+      </div>
+    </div>
+
+    <!-- BOTTOM-RIGHT: Activity Feed -->
+    <div class="panel" id="feed-panel">
+      <div class="panel-header">
+        <span class="panel-title">Activity Feed</span>
+        <span class="badge" id="feed-count">0</span>
+      </div>
+      <div id="feed-container">
+        <div id="feed-list"></div>
+        <div class="empty-state" id="feed-empty">
+          Keine Nachrichten — warte auf Agent-Kommunikation.
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /right-column -->
+
+</div><!-- /dashboard -->
+
+<!-- GLOBAL EMPTY STATE (no teams) -->
+<div class="global-empty" id="global-empty" style="display:none">
+  <div class="global-empty-content">
+    <div class="global-empty-icon">⬡</div>
+    <div class="global-empty-title">Kein aktives Team</div>
+    <div class="global-empty-sub">Starte ein Agent Team in Claude Code,<br>dann erscheint es hier automatisch.</div>
+  </div>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
